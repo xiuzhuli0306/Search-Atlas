@@ -27,6 +27,10 @@ The interface shows the agent's steps, structured state and retrieved evidence. 
 
 **Tech stack:** Python · FastAPI · SQLite FTS5 · FAISS · BGE · Qwen embeddings · LLM tool calling
 
+## My contribution
+
+Contributed to code development, system integration, experimental evaluation and iterative tuning of the retrieval and agent-based question-answering pipeline in collaboration with the team.
+
 **Project scope:** Collaborative implementation. Metrics are team-level validation results, not individual results. This repository excludes datasets, indexes, model weights, credentials and prediction outputs. The repository has not been independently rerun after packaging.
 
 ## Technical documentation
