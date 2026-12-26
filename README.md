@@ -1,29 +1,37 @@
-# Search Atlas — Intelligent Retrieval & Question Answering
+# Search Atlas | Intelligent Search & Question Answering
 
-Search Atlas is a collaborative Python project that answers complex questions using a retrieval-augmented, tool-calling agent. It was evaluated on the BrowseComp-Plus collection of approximately 100,000 documents.
+面向复杂问题的智能检索问答系统，结合混合检索、Agent 工具调用与答案验证，提供可追踪的证据检索和问答流程。
 
-## Highlights
+## Project at a glance
 
-- Hybrid keyword and semantic retrieval, reranking, evidence retrieval and answer verification.
-- FastAPI backend and browser interface with live task traces and an evidence panel.
-- Five rounds of evaluation and iteration. Full-run validation exact match improved from 54% to 63% during the project.
+| Scope | Result |
+| --- | --- |
+| Knowledge corpus | 100,195 documents |
+| Validation exact match | 54% → 63% (+9 percentage points) |
+| Evaluation | Five rounds of testing and optimization |
+| Delivery | FastAPI service, browser interface, batch evaluation |
 
-The results above are project-level results, not individual authorship claims. This upload preparation intentionally excludes prediction dumps, local indexes, downloaded datasets, credentials, and model weights. The original implementation and technical instructions are preserved below.
+## How it works
 
----
+```mermaid
+flowchart LR
+    Q[Question] --> A[Agent]
+    A --> R[Hybrid retrieval]
+    R --> S[Reranking]
+    S --> E[Evidence]
+    E --> V[Answer verification]
+    V --> O[Answer and evidence]
+```
 
+The interface shows the agent's steps, structured state and retrieved evidence. Evaluation scripts support reproducible comparisons of retrieval and agent configurations.
 
-COMP5423 Natural Language Processing group project. The system answers multi-clue
-research questions over the fixed **BrowseComp-Plus** corpus of 100,195 web
-documents. It combines three retrieval categories, five tools, an iterative
-tool-calling loop, structured state and context management, and four reusable
-Agent Skills that are loaded at runtime and selected automatically.
+**Tech stack:** Python · FastAPI · SQLite FTS5 · FAISS · BGE · Qwen embeddings · LLM tool calling
 
-Everything is served by one FastAPI application with a zero-build web interface:
-a live agent trace, the current structured state, the evidence panel, a batch
-evaluation runner, and a system overview.
+**Project scope:** Collaborative implementation. Metrics are team-level validation results, not individual results. This repository excludes datasets, indexes, model weights, credentials and prediction outputs. The repository has not been independently rerun after packaging.
 
----
+## Technical documentation
+
+The original setup and implementation notes follow.
 
 ## Quick start
 
@@ -73,7 +81,6 @@ an environment switch whose default is the intended submission configuration
 
 ```bash
 conda activate nlp_project
-cd code
 python scripts/download_reranker.py        # one-off: BGE-reranker-v2-m3 (~2.3 GB)
 
 # 10-question A/B matrix (baseline vs candidate vs RRF variants), ~25 min/config
